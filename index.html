@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projeto de Extensão — Escola Modelo Solidária</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body id="app" class="min-h-screen bg-blue-50 text-slate-900 antialiased">
+
+
+    <a href="#conteudo-principal"
+        class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 bg-blue-700 text-white px-3 py-2 rounded-lg shadow-md">
+        Ir para o conteúdo principal
+    </a>
+
+    <header class="bg-white shadow-sm border-b border-blue-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex justify-between items-center h-20">
+
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                        class="w-10 h-10 text-blue-600">
+                        <path
+                            d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.5a.75.75 0 0 0 .5.707A9.735 9.735 0 0 0 6 21a9.707 9.707 0 0 0 5.25-1.533A9.707 9.707 0 0 0 18 21a9.735 9.735 0 0 0 3.25-.555.75.75 0 0 0 .5-.707V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533A9.707 9.707 0 0 0 11.25 4.533Z" />
+                    </svg>
+                    <div>
+                        <h1 class="text-2xl font-semibold text-blue-800">Escola Modelo Solidária</h1>
+                        <p class="text-sm text-slate-500 -mt-1">Projeto de Extensão PWA</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex md:gap-8" aria-label="Navegação principal">
+                    <a href="#inicio"
+                        class="font-medium text-slate-600 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors">Início</a>
+                    <a href="#sobre"
+                        class="font-medium text-slate-600 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors">Inscrições</a>
+                    <a href="#contato"
+                        class="font-medium text-slate-600 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors">Lista</a>
+                </nav>
+
+                <div class="md:hidden">
+                    <button
+                        class="inline-flex items-center justify-center p-2 rounded-md text-slate-500 bg-slate-100 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        @click="menuAberto = !menuAberto" :aria-expanded="menuAberto.toString()"
+                        aria-controls="menu-principal">
+                        <span class="sr-only">Abrir menu</span>
+                        <svg v-if="!menuAberto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+            <div id="menu-principal" :class="menuAberto ? 'block' : 'hidden'" class="pb-4 space-y-2 md:hidden">
+                <a href="#inicio"
+                    class="block w-full text-left px-3 py-2 rounded-md font-medium text-slate-1000 hover:bg-blue-100 hover:text-blue-700 focus:outline-none focus:bg-blue-100">Início</a>
+                <a href="#sobre"
+                    class="block w-full text-left px-3 py-2 rounded-md font-medium text-slate-1000 hover:bg-blue-100 hover:text-blue-700 focus:outline-none focus:bg-blue-100">Inscrições</a>
+                <a href="#contato"
+                    class="block w-full text-left px-3 py-2 rounded-md font-medium text-slate-1000 hover:bg-blue-100 hover:text-blue-700 focus:outline-none focus:bg-blue-100">Lista</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main id="conteudo-principal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <section id="inicio" aria-labelledby="sec-intro" class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="md:flex">
+                <div class="md:w-1/2">
+                    <img class="h-64 w-full object-cover md:h-full" src="img/escola.png.webp"
+                        alt="Foto da escola Modelo Solidária">
+                </div>
+                <div class="p-8 md:w-1/2">
+                    <h2 id="sec-intro" class="text-2xl font-semibold text-blue-800">Bem-vindo à Escola Modelo Solidária!
+                    </h2>
+                    <p class="mt-4 text-slate-600">
+                        Explore nossas atividades extracurriculares e faça sua inscrição.
+                        Este é um projeto de extensão focado em criar soluções web acessíveis
+                        e funcionais para nossa comunidade.
+                    </p>
+                    <a href="#sobre"
+                        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-white font-medium shadow-md
+                       hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-transform hover:-translate-y-0.5">
+                        Fazer inscrição
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <section id="sobre" aria-labelledby="insc" class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-8 h-8 text-blue-600">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                    </svg>
+                    <h2 id="insc" class="text-2xl font-semibold text-blue-800">Inscrição em Atividade</h2>
+                </div>
+
+                <form class="mt-6 space-y-5" @submit.prevent="adicionarInscrito">
+                    <div>
+                        <label for="nome" class="block font-medium text-slate-700">Nome do aluno</label>
+                        <div class="mt-1 relative rounded-md shadow-sm">
+                            <input id="nome" v-model="form.nome" required class="block w-full rounded-md border-slate-300 px-4 py-3 
+                                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                aria-describedby="d-nome" placeholder="Digite o nome completo">
+                        </div>
+                        <small id="d-nome" class="text-slate-700 mt-1">Obrigatório</small>
+                    </div>
+
+                    <div>
+                        <label for="turma" class="block font-medium text-slate-700">Turma</label>
+                        <div class="mt-1 relative rounded-md shadow-sm">
+                            <input id="turma" v-model="form.turma" required class="block w-full rounded-md border-slate-300 px-4 py-3 
+                                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                aria-describedby="d-turma" placeholder="Ex: 2º ano A">
+                        </div>
+                        <small id="d-turma" class="text-slate-700 mt-1">Ex.: 2º ano A</small>
+                    </div>
+
+                    <button
+                        class="w-full inline-flex justify-center items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-white font-medium shadow-md
+                           hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-transform hover:-translate-y-0.5"
+                        aria-label="Adicionar inscrição">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Adicionar Inscrição
+                    </button>
+                </form>
+            </section>
+
+            <section id="contato" aria-labelledby="lista" class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-8 h-8 text-blue-600">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.25 6.75h12M8.25 12h12M8.25 17.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                    </svg>
+                    <h2 id="lista" class="text-2xl font-semibold text-blue-800">Inscritos</h2>
+                </div>
+
+                <p class="mt-4 text-slate-700 font-medium">
+                    Total de inscritos:
+                    <span class="text-xl font-semibold text-blue-700">{{ inscritos.length }}</span>
+                </p>
+
+                <div class="mt-4 flow-root">
+                    <div v-if="inscritos.length === 0"
+                        class="text-center text-slate-700 border-2 border-dashed border-slate-200 rounded-lg p-6">
+                        <p>Ainda não há ninguém inscrito.</p>
+                    </div>
+
+                    <ul v-else class="space-y-3">
+                        <li v-for="(i, idx) in inscritos" :key="idx"
+                            class="flex items-center justify-between gap-3 bg-slate-50 rounded-lg p-4 border border-slate-200">
+                            <div>
+                                <span class="font-medium text-slate-800">{{ i.nome }}</span>
+                                <span class="block text-sm text-slate-700">{{ i.turma }}</span>
+                            </div>
+
+                            <button
+                                class="flex-shrink-0 rounded-full p-2 text-slate-700 
+                                       hover:bg-red-100 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                                @click="removerInscrito(idx)" aria-label="Remover inscrito">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12.54 0c-.342.052-.682.107-1.022.166m11.522 0h-4.142m-6.38 0a48.108 48.108 0 013.478-.397m7.404 0L12 4.5m-3.75 0L12 4.5m0 0v.002" />
+                                </svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="vue-data-wrapper" data-app-data></div>
+
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-10 border-t border-slate-200">
+        <p class="text-center text-sm text-slate-700">
+            &copy; 2025 — Projeto de Extensão Front-end — Escola Modelo Solidária
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>
